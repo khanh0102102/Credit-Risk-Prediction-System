@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Phê Duyệt Tín Dụng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        #result-card { transition: all 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen font-sans">
+
+    <div class="max-w-4xl mx-auto pt-10 pb-20 px-4">
+        <div class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-blue-800">HỆ THỐNG ĐÁNH GIÁ RỦI RO TÍN DỤNG AI</h1>
+            <p class="text-gray-600 mt-2">Phân tích hồ sơ và dự đoán nợ xấu tự động</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            <form id="loanForm" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Số tiền vay (USD)</label>
+                        <input type="number" id="loan_amnt" step="any" required class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" value="15000">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Thu nhập hàng năm (USD)</label>
+                        <input type="number" id="annual_inc" step="any" required class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" value="65000">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Tỷ lệ Nợ / Thu nhập (DTI)</label>
+                        <input type="number" id="dti" step="any" required class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" value="18.5">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Trả góp hàng tháng (USD)</label>
+                        <input type="number" id="installment" step="any" required class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" value="450">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Lãi suất (%)</label>
+                        <input type="number" id="int_rate" step="any" required class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" value="12.5">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Thâm niên công tác (Năm)</label>
+                        <input type="number" id="emp_length" step="any" required class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" value="4">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Tỷ lệ xài thẻ tín dụng (%)</label>
+                        <input type="number" id="revol_util" step="any" required class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" value="55.0">
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-blue-600 hover:bg-blue-700 transition">
+                        Phân Tích Hồ Sơ
+                    </button>
+                </div>
+            </form>
+
+            <div id="resultBox" class="mt-8 hidden p-5 rounded-lg text-center text-lg border-2"></div>
+        </div>
+    </div>
+    <script src="../js/main.js"></script>
+</body>
+</html>
